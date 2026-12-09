@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1,
+    "tanggal": "2026-12-09",
+    "tugas": "probe guardrail auto+max_tokens di probe-router.py (free-model-radar)",
+    "perubahan": "Guardrail probe-router.py: pesan gagal auto+max_tokens<512 dicetak ke stderr, bukan stdout (satu baris, file=sys.stderr).",
+    "kandidat_a": "baseline: pesan PROBE GAGAL guardrail auto dicetak ke stdout, exit 2",
+    "kandidat_b": "kandidat: pesan yang sama dicetak ke stderr (1 baris: file=sys.stderr), exit 2",
+    "perilaku_berbeda": "stdout 213B ke 0B, stderr 0B ke 213B; exit tetap 2; waktu rerata 145,5ms ke 155ms (noise startup Python)",
+    "pemenang": "B",
+    "bukti_perilaku": "2 run A: exit 2,2; wall 148/143ms; stdout 213B, stderr 0B. 2 run B: exit 2,2; wall 149/161ms; stdout 0B, stderr 213B; pesan identik (diff kosong). Konfirmasi file asli pasca-compose: exit 2, stdout 0B, stderr 213B. B menang ukuran 2 (alat/stream) dan 3 (kesalahan salah-parse), seri di 1/4/5, biaya tidak kalah mencolok.",
+    "status": "diterima",
+    "alasan": ""
+  }
+]
